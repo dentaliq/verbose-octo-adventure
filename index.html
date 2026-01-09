@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع النائب المهندس حيدر الأسدي</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #1a3c5e; 
+            --accent-color: #c5a059;
+            --bg-body: #f8f9fa;
+            --glass-bg: #ffffff;
+            --success-color: #27ae60;
+            --danger-color: #c0392b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            outline: none;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-in {
+            animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+
+        /* --- Header --- */
+        header {
+            background: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .header-content { display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .mp-image {
+            width: 170px; height: 170px; border-radius: 50%;
+            border: 4px solid var(--accent-color); padding: 5px;
+            background: #eee;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transition: transform 0.5s;
+        }
+        .mp-image:hover { transform: scale(1.05); }
+        .intro-text {
+            max-width: 750px; margin: 25px auto 0; font-size: 1.15rem;
+            line-height: 1.8; color: #555; font-family: 'Amiri', serif;
+        }
+        .intro-text strong { color: var(--primary-color); }
+
+        /* --- Cards Grid --- */
+        .container { max-width: 1200px; margin: 40px auto 80px; padding: 0 20px; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card {
+            background: linear-gradient(145deg, #ffffff, #f1f5f9);
+            border-radius: 20px; padding: 35px 25px; text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06); transition: all 0.4s ease;
+            cursor: pointer; border: 1px solid rgba(255,255,255,0.8);
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(26, 60, 94, 0.15); }
+        .card i { font-size: 3.5rem; color: var(--primary-color); margin-bottom: 20px; transition: 0.3s; }
+        .card h3 { font-size: 1.4rem; color: var(--primary-color); margin-bottom: 10px; font-weight: 800; }
+        .card p { color: #64748b; font-size: 0.95rem; font-weight: 500; }
+        
+        /* --- Modals --- */
+        .modal {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(20, 30, 40, 0.85);
+            backdrop-filter: blur(5px); align-items: center; justify-content: center; padding: 20px;
+        }
+        .modal-content {
+            background: var(--glass-bg); width: 100%; max-width: 700px; padding: 40px;
+            border-radius: 25px; box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+            position: relative; animation: fadeInUp 0.4s ease;
+            max-height: 90vh; overflow-y: auto;
+        }
+        .close-btn {
+            position: sticky; top: 0; left: 0; float: left; font-size: 24px; color: #555;
+            background: #eee; width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: 0.3s; z-index: 10; margin-bottom: 10px;
+        }
+
+        /* --- Signature Modal --- */
+        .signature-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+        .signature-modal-content {
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        .signature-container {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: #fff;
+            margin: 20px 0;
+            position: relative;
+            touch-action: none;
+        }
+        .signature-canvas {
+            width: 100%;
+            height: 250px;
+            cursor: crosshair;
+            display: block;
+        }
+        .sig-tools {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            background: #f1f1f1;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+        .clear-sig {
+            font-size: 0.9rem;
+            color: var(--danger-color);
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .sig-preview {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            min-height: 80px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+        .sig-preview img {
+            max-width: 200px;
+            max-height: 60px;
+        }
+
+        /* --- Forms --- */
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #444; }
+        input, textarea, select {
+            width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 12px;
+            background: #fff; font-size: 1rem;
+        }
+        .btn-submit {
+            width: 100%; padding: 18px; background: var(--primary-color); color: white;
+            border: none; border-radius: 15px; font-size: 1.2rem; cursor: pointer; font-weight: bold;
+            margin-top: 10px;
+        }
+        .btn-secondary {
+            width: 100%; padding: 18px; background: #6c757d; color: white;
+            border: none; border-radius: 15px; font-size: 1.2rem; cursor: pointer; font-weight: bold;
+            margin-top: 10px;
+        }
+        .btn-small {
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- File Upload --- */
+        .file-upload-container {
+            border: 2px dashed #c5a059;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            background: #fffaf0;
+            margin: 20px 0;
+        }
+        .file-upload-label {
+            display: block;
+            cursor: pointer;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .file-upload-label i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+        .file-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .file-item {
+            background: #f1f5f9;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        .file-item i {
+            color: var(--danger-color);
+            cursor: pointer;
+        }
+
+        /* --- Preview Modal --- */
+        .preview-modal .modal-content {
+            max-width: 800px;
+        }
+        .preview-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .preview-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 5px;
+        }
+        .preview-row {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .preview-label {
+            font-weight: bold;
+            color: #555;
+            min-width: 120px;
+        }
+        .preview-value {
+            color: #333;
+            text-align: left;
+            flex: 1;
+            word-break: break-word;
+        }
+        .preview-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .preview-image {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #ddd;
+        }
+
+        /* --- Action Buttons --- */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .action-buttons button {
+            flex: 1;
+        }
+
+        /* Footer */
+        footer { background: #111; color: white; text-align: center; padding: 40px 20px; margin-top: 50px; }
+        .emergency-btn { background: #c0392b; color: white; padding: 15px 30px; border-radius: 50px; text-decoration: none; display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content animate-in">
+            <div class="mp-image"></div> 
+            <h1 style="color: var(--primary-color); margin-top: 10px;">النائب المهندس حيدر الأسدي</h1>
+        </div>
+        <div class="intro-text animate-in delay-2">
+            <p>نظام التقديم الإلكتروني المباشر - لخدمة أهالي كربلاء المقدسة</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="cards-grid">
+            <div class="card animate-in delay-1" onclick="openModal('modal-requests')">
+                <i class="fas fa-file-signature"></i>
+                <h3>تقديم طلب جديد</h3>
+                <p>إرسال طلب رسمي مع التوقيع والمستمسكات</p>
+            </div>
+            
+            <div class="card animate-in delay-2" onclick="openModal('modal-meeting')">
+                <i class="fas fa-handshake"></i>
+                <h3>طلب مواجهة</h3>
+                <p>حجز موعد لقاء شخصي</p>
+            </div>
+
+            <div class="card animate-in delay-3" onclick="openModal('modal-complaints')">
+                <i class="fas fa-user-shield"></i>
+                <h3>تقديم شكوى</h3>
+                <p>حول أداء الكوادر أو الدوائر</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- الطلب الرئيسي -->
+    <div id="modal-requests" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-requests')">&times;</span>
+            <h2>تقديم طلب رسمي</h2>
+            <form id="form-citizen-request">
+                <div class="form-group">
+                    <label>الاسم الثلاثي</label>
+                    <input type="text" id="req_name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>رقم الهاتف (واتساب)</label>
+                    <input type="tel" id="req_phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>عنوان الطلب</label>
+                    <input type="text" id="req_title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>نوع الطلب</label>
+                    <select id="req_type" required>
+                        <option value="">اختر نوع الطلب</option>
+                        <option value="خدمي">طلب خدمي</option>
+                        <option value="توظيف">طلب توظيف</option>
+                        <option value="مشروع">طلب مشروع</option>
+                        <option value="مساعدة مالية">مساعدة مالية</option>
+                        <option value="آخر">آخر</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>تفاصيل الطلب</label>
+                    <textarea id="req_details" rows="4" required></textarea>
+                </div>
+                
+                <!-- رفع المستمسكات -->
+                <div class="form-group">
+                    <label>المستمسكات المطلوبة (صور الوثائق)</label>
+                    <div class="file-upload-container">
+                        <label class="file-upload-label" for="file-upload-input">
+                            <i class="fas fa-cloud-upload-alt"></i><br>
+                            انقر لرفع المستمسكات (يمكن رفع أكثر من ملف)
+                        </label>
+                        <input type="file" id="file-upload-input" multiple accept="image/*" style="display:none;">
+                        <div class="file-list" id="file-list"></div>
+                    </div>
+                </div>
+                
+                <!-- حقل التوقيع -->
+                <div class="form-group">
+                    <label>التوقيع الشخصي</label>
+                    <div class="sig-preview" id="sig-preview">
+                        <span style="color: #999;">لم يتم إضافة توقيع بعد</span>
+                    </div>
+                    <button type="button" class="btn-secondary" id="open-signature-btn">
+                        <i class="fas fa-signature"></i> أدخل التوقيع هنا
+                    </button>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn-secondary" id="preview-btn">
+                        <i class="fas fa-eye"></i> معاينة الطلب
+                    </button>
+                    <button type="button" class="btn-submit" id="submit-btn">
+                        <i class="fas fa-paper-plane"></i> إرسال الطلب
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- مودال التوقيع -->
+    <div id="signature-modal" class="signature-modal">
+        <div class="signature-modal-content">
+            <h3>التوقيع الشخصي</h3>
+            <p>وقع داخل المربع أدناه باستخدام الماوس أو اللمس</p>
+            
+            <div class="signature-container">
+                <canvas id="signature-pad" class="signature-canvas"></canvas>
+                <div class="sig-tools">
+                    <span class="clear-sig" id="clear-signature-btn">
+                        <i class="fas fa-eraser"></i> مسح التوقيع
+                    </span>
+                    <span style="color: #666;">استخدم اللون الأسود للتوقيع</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button type="button" class="btn-secondary" id="cancel-signature-btn">
+                    إلغاء
+                </button>
+                <button type="button" class="btn-submit" id="save-signature-btn">
+                    حفظ التوقيع
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- معاينة الطلب -->
+    <div id="preview-modal" class="modal preview-modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('preview-modal')">&times;</span>
+            <h2>معاينة الطلب قبل الإرسال</h2>
+            
+            <div class="preview-section">
+                <h4>المعلومات الشخصية</h4>
+                <div class="preview-row">
+                    <span class="preview-label">الاسم:</span>
+                    <span class="preview-value" id="preview-name">-</span>
+                </div>
+                <div class="preview-row">
+                    <span class="preview-label">الهاتف:</span>
+                    <span class="preview-value" id="preview-phone">-</span>
+                </div>
+            </div>
+            
+            <div class="preview-section">
+                <h4>تفاصيل الطلب</h4>
+                <div class="preview-row">
+                    <span class="preview-label">العنوان:</span>
+                    <span class="preview-value" id="preview-title">-</span>
+                </div>
+                <div class="preview-row">
+                    <span class="preview-label">النوع:</span>
+                    <span class="preview-value" id="preview-type">-</span>
+                </div>
+                <div class="preview-row">
+                    <span class="preview-label">التفاصيل:</span>
+                    <span class="preview-value" id="preview-details">-</span>
+                </div>
+            </div>
+            
+            <div class="preview-section">
+                <h4>المستمسكات المرفوعة</h4>
+                <div class="preview-images" id="preview-images">
+                    <!-- سيتم إضافة الصور هنا -->
+                </div>
+            </div>
+            
+            <div class="preview-section">
+                <h4>التوقيع</h4>
+                <div id="preview-signature">
+                    <!-- سيتم عرض التوقيع هنا -->
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button type="button" class="btn-secondary" id="edit-request-btn">
+                    <i class="fas fa-edit"></i> تعديل الطلب
+                </button>
+                <button type="button" class="btn-submit" id="confirm-submit-btn">
+                    <i class="fas fa-check-circle"></i> تأكيد الإرسال
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- بقية المودالات -->
+    <div id="modal-meeting" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-meeting')">&times;</span>
+            <h2>طلب مقابلة</h2>
+            <form id="meeting-form">
+                <div class="form-group"><label>الاسم</label><input type="text" id="meet_name" required></div>
+                <div class="form-group"><label>رقم الهاتف</label><input type="tel" id="meet_phone" required></div>
+                <div class="form-group"><label>الموضوع</label><input type="text" id="meet_title" required></div>
+                <button type="submit" class="btn-submit">تأكيد الحجز</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-complaints" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-complaints')">&times;</span>
+            <h2>تقديم شكوى</h2>
+            <form id="complaint-form">
+                <div class="form-group"><label>الاسم</label><input type="text" id="comp_name" required></div>
+                <div class="form-group"><label>التفاصيل</label><textarea id="comp_details" rows="4" required></textarea></div>
+                <button type="submit" class="btn-submit">إرسال الشكوى</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-success" class="modal">
+        <div class="modal-content" style="text-align: center;">
+            <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--success-color); margin-bottom: 20px;"></i>
+            <h2>تم الإرسال بنجاح</h2>
+            <p>سنقوم بمراجعة طلبك والتواصل معك قريباً.</p>
+            <button class="btn-submit" onclick="closeModal('modal-success')" style="margin-top:20px;">حسناً</button>
+        </div>
+    </div>
+
+    <footer>
+        <h3>مكتب النائب المهندس حيدر الأسدي</h3>
+        <p>كربلاء المقدسة - قضاء الحر</p>
+        <a href="tel:07737734961" class="emergency-btn">اتصال بمدير المكتب (للطوارئ)</a>
+    </footer>
+
+    <script>
+        // ثوابت التلغرام
+        const TELEGRAM_BOT_TOKEN = '8214786867:AAHsLBghSsF2le7Tx_rsLQd6GaXFWVgs_GA'; 
+        const TELEGRAM_CHAT_ID = '7836619198'; 
+
+        // الحالة العامة للتطبيق
+        const appState = {
+            uploadedFiles: [],
+            signatureData: null,
+            currentFormData: null
+        };
+
+        // تهيئة التطبيق عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // تهيئة لوحة التوقيع
+            initSignaturePad();
+            
+            // إضافة مستمعي الأحداث
+            setupEventListeners();
+            
+            // تهيئة زر رفع الملفات
+            initFileUpload();
+        }
+
+        function initSignaturePad() {
+            const canvas = document.getElementById('signature-pad');
+            const ctx = canvas.getContext('2d');
+            let isDrawing = false;
+            let lastX = 0;
+            let lastY = 0;
+
+            // ضبط حجم الكانفاس
+            function resizeCanvas() {
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+                clearCanvas();
+            }
+
+            function clearCanvas() {
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = '#000000';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+            }
+
+            function startDrawing(e) {
+                isDrawing = true;
+                const rect = canvas.getBoundingClientRect();
+                lastX = e.clientX - rect.left;
+                lastY = e.clientY - rect.top;
+            }
+
+            function draw(e) {
+                if (!isDrawing) return;
+                
+                const rect = canvas.getBoundingClientRect();
+                const currentX = e.clientX - rect.left;
+                const currentY = e.clientY - rect.top;
+                
+                ctx.beginPath();
+                ctx.moveTo(lastX, lastY);
+                ctx.lineTo(currentX, currentY);
+                ctx.stroke();
+                
+                lastX = currentX;
+                lastY = currentY;
+            }
+
+            function stopDrawing() {
+                isDrawing = false;
+            }
+
+            // إضافة الأحداث للماوس
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+
+            // إضافة الأحداث للمس
+            canvas.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                startDrawing(touch);
+            });
+            
+            canvas.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                draw(touch);
+            });
+            
+            canvas.addEventListener('touchend', stopDrawing);
+
+            // زر مسح التوقيع
+            document.getElementById('clear-signature-btn').addEventListener('click', clearCanvas);
+            
+            // حفظ التوقيع
+            document.getElementById('save-signature-btn').addEventListener('click', function() {
+                const dataUrl = canvas.toDataURL('image/png');
+                appState.signatureData = dataUrl;
+                
+                const preview = document.getElementById('sig-preview');
+                preview.innerHTML = `<img src="${dataUrl}" alt="التوقيع">`;
+                
+                closeModal('signature-modal');
+                clearCanvas();
+            });
+
+            // إلغاء التوقيع
+            document.getElementById('cancel-signature-btn').addEventListener('click', function() {
+                closeModal('signature-modal');
+                clearCanvas();
+            });
+
+            // تهيئة الكانفاس عند الفتح
+            document.getElementById('open-signature-btn').addEventListener('click', function() {
+                openModal('signature-modal');
+                setTimeout(resizeCanvas, 100);
+            });
+
+            resizeCanvas();
+        }
+
+        function initFileUpload() {
+            const fileInput = document.getElementById('file-upload-input');
+            const fileList = document.getElementById('file-list');
+            
+            fileInput.addEventListener('change', function(e) {
+                const files = Array.from(e.target.files);
+                
+                files.forEach(file => {
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(event) {
+                            const fileData = {
+                                name: file.name,
+                                size: file.size,
+                                type: file.type,
+                                data: event.target.result
+                            };
+                            
+                            appState.uploadedFiles.push(fileData);
+                            updateFileList();
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    } else {
+                        alert('يرجى رفع صور فقط: ' + file.name);
+                    }
+                });
+                
+                // إعادة تعيين المدخل للسماح برفع نفس الملف مرة أخرى
+                fileInput.value = '';
+            });
+        }
+
+        function updateFileList() {
+            const fileList = document.getElementById('file-list');
+            fileList.innerHTML = '';
+            
+            if (appState.uploadedFiles.length === 0) {
+                fileList.innerHTML = '<p style="color: #999; text-align: center;">لم يتم رفع أي ملفات</p>';
+                return;
+            }
+            
+            appState.uploadedFiles.forEach((file, index) => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <i class="fas fa-file-image"></i>
+                    <span style="flex: 1;">${file.name}</span>
+                    <button class="btn-small" style="background: #c0392b; color: white;" onclick="removeFile(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        }
+
+        function removeFile(index) {
+            appState.uploadedFiles.splice(index, 1);
+            updateFileList();
+        }
+
+        function setupEventListeners() {
+            // زر معاينة الطلب
+            document.getElementById('preview-btn').addEventListener('click', previewRequest);
+            
+            // زر إرسال الطلب
+            document.getElementById('submit-btn').addEventListener('click', function() {
+                if (validateRequestForm()) {
+                    previewRequest();
+                }
+            });
+            
+            // زر تعديل الطلب من المعاينة
+            document.getElementById('edit-request-btn').addEventListener('click', function() {
+                closeModal('preview-modal');
+                openModal('modal-requests');
+            });
+            
+            // زر تأكيد الإرسال من المعاينة
+            document.getElementById('confirm-submit-btn').addEventListener('click', confirmAndSubmit);
+            
+            // نماذج أخرى
+            document.getElementById('meeting-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitMeetingRequest();
+            });
+            
+            document.getElementById('complaint-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitComplaint();
+            });
+        }
+
+        function validateRequestForm() {
+            const name = document.getElementById('req_name').value.trim();
+            const phone = document.getElementById('req_phone').value.trim();
+            const title = document.getElementById('req_title').value.trim();
+            const type = document.getElementById('req_type').value;
+            const details = document.getElementById('req_details').value.trim();
+            
+            if (!name) {
+                alert('يرجى إدخال الاسم الثلاثي');
+                return false;
+            }
+            
+            if (!phone) {
+                alert('يرجى إدخال رقم الهاتف');
+                return false;
+            }
+            
+            if (!title) {
+                alert('يرجى إدخال عنوان الطلب');
+                return false;
+            }
+            
+            if (!type) {
+                alert('يرجى اختيار نوع الطلب');
+                return false;
+            }
+            
+            if (!details) {
+                alert('يرجى إدخال تفاصيل الطلب');
+                return false;
+            }
+            
+            if (appState.uploadedFiles.length === 0) {
+                alert('يرجى رفع المستمسكات المطلوبة');
+                return false;
+            }
+            
+            if (!appState.signatureData) {
+                alert('يرجى إضافة التوقيع الشخصي');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function previewRequest() {
+            if (!validateRequestForm()) return;
+            
+            // جمع البيانات من النموذج
+            appState.currentFormData = {
+                name: document.getElementById('req_name').value.trim(),
+                phone: document.getElementById('req_phone').value.trim(),
+                title: document.getElementById('req_title').value.trim(),
+                type: document.getElementById('req_type').value,
+                details: document.getElementById('req_details').value.trim(),
+                files: [...appState.uploadedFiles],
+                signature: appState.signatureData
+            };
+            
+            // عرض البيانات في المعاينة
+            document.getElementById('preview-name').textContent = appState.currentFormData.name;
+            document.getElementById('preview-phone').textContent = appState.currentFormData.phone;
+            document.getElementById('preview-title').textContent = appState.currentFormData.title;
+            document.getElementById('preview-type').textContent = appState.currentFormData.type;
+            document.getElementById('preview-details').textContent = appState.currentFormData.details;
+            
+            // عرض الصور
+            const previewImages = document.getElementById('preview-images');
+            previewImages.innerHTML = '';
+            
+            appState.currentFormData.files.forEach(file => {
+                const img = document.createElement('img');
+                img.className = 'preview-image';
+                img.src = file.data;
+                previewImages.appendChild(img);
+            });
+            
+            // عرض التوقيع
+            const previewSig = document.getElementById('preview-signature');
+            previewSig.innerHTML = `<img src="${appState.currentFormData.signature}" style="max-width:200px; max-height:80px; border: 1px solid #ccc;">`;
+            
+            // عرض نافذة المعاينة
+            openModal('preview-modal');
+        }
+
+        async function confirmAndSubmit() {
+            closeModal('preview-modal');
+            
+            const btn = document.getElementById('confirm-submit-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الإرسال...';
+            btn.disabled = true;
+            
+            try {
+                // إنشاء رسالة التلغرام
+                let message = `📋 *طلب جديد للمواطن*\n\n`;
+                message += `👤 *الاسم:* ${appState.currentFormData.name}\n`;
+                message += `📱 *الهاتف:* ${appState.currentFormData.phone}\n`;
+                message += `📌 *العنوان:* ${appState.currentFormData.title}\n`;
+                message += `🏷️ *النوع:* ${appState.currentFormData.type}\n`;
+                message += `📄 *التفاصيل:* ${appState.currentFormData.details}\n`;
+                message += `📎 *عدد المرفقات:* ${appState.currentFormData.files.length}\n`;
+                message += `🕒 *الوقت:* ${new Date().toLocaleString('ar-IQ')}`;
+                
+                // إرسال النص
+                await sendTelegramMessage(message);
+                
+                // إرسال الصور
+                for (let i = 0; i < appState.currentFormData.files.length; i++) {
+                    const file = appState.currentFormData.files[i];
+                    await sendTelegramPhoto(file.data, `المستمسك ${i + 1}: ${file.name}`);
+                    await sleep(500); // تأخير بين الصور
+                }
+                
+                // إرسال التوقيع
+                await sendTelegramPhoto(appState.currentFormData.signature, `توقيع المواطن: ${appState.currentFormData.name}`);
+                
+                // إعادة تعيين النموذج
+                resetRequestForm();
+                
+                // عرض رسالة النجاح
+                openModal('modal-success');
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('حدث خطأ أثناء الإرسال: ' + error.message);
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function sendTelegramMessage(text) {
+            const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ 
+                    chat_id: TELEGRAM_CHAT_ID, 
+                    text: text, 
+                    parse_mode: 'Markdown' 
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error('فشل إرسال الرسالة');
+            }
+        }
+
+        async function sendTelegramPhoto(dataUrl, caption) {
+            // تحويل dataURL إلى blob
+            const response = await fetch(dataUrl);
+            const blob = await response.blob();
+            
+            const formData = new FormData();
+            formData.append('chat_id', TELEGRAM_CHAT_ID);
+            formData.append('photo', blob, 'image.png');
+            formData.append('caption', caption);
+            
+            const telegramResponse = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
+                method: 'POST',
+                body: formData
+            });
+            
+            if (!telegramResponse.ok) {
+                throw new Error('فشل إرسال الصورة');
+            }
+        }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function resetRequestForm() {
+            document.getElementById('form-citizen-request').reset();
+            appState.uploadedFiles = [];
+            appState.signatureData = null;
+            appState.currentFormData = null;
+            updateFileList();
+            document.getElementById('sig-preview').innerHTML = '<span style="color: #999;">لم يتم إضافة توقيع بعد</span>';
+        }
+
+        async function submitMeetingRequest() {
+            const name = document.getElementById('meet_name').value.trim();
+            const phone = document.getElementById('meet_phone').value.trim();
+            const title = document.getElementById('meet_title').value.trim();
+            
+            if (!name || !phone || !title) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            const btn = document.querySelector('#meeting-form button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'جاري الإرسال...';
+            btn.disabled = true;
+            
+            try {
+                const message = `🤝 *طلب مقابلة*\n\n👤 الاسم: ${name}\n📱 الهاتف: ${phone}\n📌 الموضوع: ${title}\n🕒 الوقت: ${new Date().toLocaleString('ar-IQ')}`;
+                
+                await sendTelegramMessage(message);
+                
+                closeModal('modal-meeting');
+                document.getElementById('meeting-form').reset();
+                openModal('modal-success');
+                
+            } catch (error) {
+                alert('حدث خطأ أثناء الإرسال');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        async function submitComplaint() {
+            const name = document.getElementById('comp_name').value.trim();
+            const details = document.getElementById('comp_details').value.trim();
+            
+            if (!name || !details) {
+                alert('يرجى ملء جميع الحقول');
+                return;
+            }
+            
+            const btn = document.querySelector('#complaint-form button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'جاري الإرسال...';
+            btn.disabled = true;
+            
+            try {
+                const message = `⚠️ *شكوى جديدة*\n\n👤 الاسم: ${name}\n📄 التفاصيل: ${details}\n🕒 الوقت: ${new Date().toLocaleString('ar-IQ')}`;
+                
+                await sendTelegramMessage(message);
+                
+                closeModal('modal-complaints');
+                document.getElementById('complaint-form').reset();
+                openModal('modal-success');
+                
+            } catch (error) {
+                alert('حدث خطأ أثناء الإرسال');
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        // وظائف إدارة النوافذ المنبثقة
+        function openModal(id) { 
+            document.getElementById(id).style.display = "flex"; 
+        }
+        
+        function closeModal(id) { 
+            document.getElementById(id).style.display = "none"; 
+        }
+        
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
